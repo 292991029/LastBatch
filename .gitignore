@@ -1,0 +1,10 @@
+work/
+*.exe
+*.pdb
+*.zip
+.vs/
+bin/
+obj/
+
+LastBatch.settings
+LastBatch.settings.*.tmp
