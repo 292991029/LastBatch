@@ -151,7 +151,7 @@ class Tests
     {
         Desktop.Setup().ShutdownMode=ShutdownMode.OnExplicitShutdown;
         using(var ui=new App()) {
-            Render(ui.Window,"setup");HitTest(ui.Window);
+            Render(ui.Window,"setup");HitTest(ui.Window);DisplayChecks(ui.Window);
             void Click(string name)=>ui.Get<Button>(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             void Drop(params string[] paths) {
                 System.Threading.Tasks.Task pending=null;
@@ -263,7 +263,7 @@ class Tests
             Click("ClearSearch");
             ui.Get<ListBox>("Items").SelectedIndex=0;
             Render(ui.Window,"small",828,554);
-            ui.Get<Button>("Mode").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Render(ui.Window,"light");
+            Theme(ui.Window,1); Render(ui.Window,"light");
             history.Clear();
             for(int i=0;i<5000;i++)history.Add(FileAt(@"D:\长路径\样片\"+new string('图',110)+i+".png",i/100));
             ui.Update(history.Snapshot());Pump(100);
